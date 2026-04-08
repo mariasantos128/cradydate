@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🔥 A Pior Interface de Data do Mundo 🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&family=Permanent+Marker&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Reset & Variáveis ────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cor-bg:        #0a0a0f;
+      --cor-painel:    #12121a;
+      --cor-borda:     #ff2d55;
+      --cor-neon1:     #ff2d55;
+      --cor-neon2:     #00f0ff;
+      --cor-neon3:     #ffe000;
+      --cor-texto:     #e8e8ff;
+      --cor-sucesso:   #00ff88;
+    }
+
+    body {
+      background: var(--cor-bg);
+      color:      var(--cor-texto);
+      font-family: 'VT323', monospace;
+      font-size:  18px;
+      min-height: 100vh;
+      display:    flex;
+      flex-direction: column;
+      align-items:    center;
+      padding: 2rem 1rem 4rem;
+      overflow-x: hidden;
+    }
+
+    /* Grade de ruído no fundo */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── Título ───────────────────────────────────────────── */
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: var(--cor-neon1);
+      text-shadow: 0 0 10px var(--cor-neon1), 0 0 40px var(--cor-neon1);
+      margin-bottom: 0.3rem;
+      animation: pisca 3s infinite;
+    }
+
+    .subtitulo {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1rem;
+      color: var(--cor-neon2);
+      text-align: center;
+      margin-bottom: 2.5rem;
+      opacity: 0.8;
+    }
+
+    @keyframes pisca {
+      0%,100% { opacity:1; }  45% { opacity:1; }
+      50%      { opacity:0.4; } 55% { opacity:1; }
+    }
+
+    /* ── Wrapper dos 3 desafios ───────────────────────────── */
+    .desafios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+      width: 100%;
+      max-width: 980px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Card genérico ────────────────────────────────────── */
+    .card {
+      background: var(--cor-painel);
+      border: 2px solid;
+      border-radius: 4px;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+
+    .card::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card-dia   { border-color: var(--cor-neon1); }
+    .card-mes   { border-color: var(--cor-neon2); }
+    .card-ano   { border-color: var(--cor-neon3); }
+
+    .card-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .1em;
+      margin-bottom: .5rem;
+    }
+    .card-dia .card-titulo  { color: var(--cor-neon1); }
+    .card-mes .card-titulo  { color: var(--cor-neon2); }
+    .card-ano .card-titulo  { color: var(--cor-neon3); }
+
+    .card-desc { font-size: .9rem; opacity: .65; margin-bottom: 1.2rem; line-height: 1.4; }
+
+    /* ── Display grande de valor ──────────────────────────── */
+    .display-valor {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: .05em;
+    }
+    .card-dia .display-valor { color: var(--cor-neon1); text-shadow: 0 0 20px var(--cor-neon1); }
+    .card-mes .display-valor {
+      color: var(--cor-neon2);
+      text-shadow: 0 0 20px var(--cor-neon2);
+      font-size: 2.6rem;
+      animation: tremer .08s infinite;
+    }
+    .card-ano .display-valor { color: var(--cor-neon3); text-shadow: 0 0 20px var(--cor-neon3); font-size: 3.5rem; }
+
+    @keyframes tremer {
+      0%   { transform: translate(0,0); }
+      25%  { transform: translate(-2px, 1px); }
+      50%  { transform: translate(2px, -1px); }
+      75%  { transform: translate(-1px, 2px); }
+      100% { transform: translate(0,0); }
+    }
+
+    /* ── Botões ───────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      font-family: 'VT323', monospace;
+      font-size: 1.3rem;
+      padding: .45rem 1.4rem;
+      border: 2px solid currentColor;
+      border-radius: 3px;
+      cursor: pointer;
+      background: transparent;
+      transition: background .15s, color .15s, box-shadow .15s;
+      letter-spacing: .05em;
+      user-select: none;
+    }
+    .btn:hover { box-shadow: 0 0 12px currentColor; }
+    .btn:active { opacity: .7; }
+
+    .btn-dia { color: var(--cor-neon1); }
+    .btn-dia:hover { background: var(--cor-neon1); color: #000; }
+
+    .btn-mes { color: var(--cor-neon2); }
+    .btn-mes:hover { background: var(--cor-neon2); color: #000; }
+
+    .btn-ano { color: var(--cor-neon3); }
+    .btn-ano:hover { background: var(--cor-neon3); color: #000; }
+
+    /* Botão fujão — position:fixed + z-index alto para ficar sempre visível */
+    #btn-dia {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      transition: left 0.05s, top 0.05s;
+      white-space: nowrap;
+    }
+
+    /* ── Slider ───────────────────────────────────────────── */
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--cor-neon2);
+      cursor: pointer;
+      margin-bottom: .8rem;
+    }
+
+    /* ── Input de texto (ano) ─────────────────────────────── */
+    .input-texto {
+      width: 100%;
+      background: #080810;
+      border: 2px solid var(--cor-neon3);
+      border-radius: 3px;
+      color: var(--cor-neon3);
+      font-family: 'VT323', monospace;
+      font-size: 2rem;
+      text-align: center;
+      padding: .3rem .5rem;
+      letter-spacing: .1em;
+      margin-bottom: .4rem;
+      outline: none;
+    }
+    .input-texto:focus { box-shadow: 0 0 12px var(--cor-neon3); }
+
+    .hint {
+      font-size: .82rem;
+      opacity: .55;
+      margin-bottom: .8rem;
+      min-height: 1.4em;
+      color: var(--cor-neon3);
+    }
+
+    /* ── Status de captura ────────────────────────────────── */
+    .status {
+      font-size: .95rem;
+      margin-top: .8rem;
+      min-height: 1.5em;
+      color: var(--cor-sucesso);
+    }
+
+    /* ── Painel final ─────────────────────────────────────── */
+    .painel-final {
+      width: 100%; max-width: 980px;
+      margin-top: 2rem;
+      background: var(--cor-painel);
+      border: 2px solid var(--cor-sucesso);
+      border-radius: 4px;
+      padding: 1.6rem 2rem;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+
+    #resumo-final {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--cor-sucesso);
+      text-shadow: 0 0 16px var(--cor-sucesso);
+      letter-spacing: .08em;
+      margin-bottom: 1rem;
+      min-height: 2.6rem;
+    }
+
+    #btn-salvar {
+      font-size: 1.6rem;
+      padding: .6rem 2.4rem;
+      color: var(--cor-sucesso);
+      border-color: var(--cor-sucesso);
+      opacity: .35;
+      cursor: not-allowed;
+      pointer-events: none;
+      transition: opacity .3s, box-shadow .3s;
+    }
+
+    #btn-salvar.ativo {
+      opacity: 1;
+      cursor: pointer;
+      pointer-events: auto;
+      animation: pulsar 1.2s infinite;
+    }
+
+    @keyframes pulsar {
+      0%,100% { box-shadow: 0 0 6px var(--cor-sucesso); }
+      50%      { box-shadow: 0 0 22px var(--cor-sucesso), 0 0 40px var(--cor-sucesso); }
+    }
+
+    #msg-salvo {
+      margin-top: 1rem;
+      font-size: 1rem;
+      min-height: 1.5em;
+    }
+    #msg-salvo.sucesso { color: var(--cor-sucesso); }
+
+    /* ── Decoração de canto ───────────────────────────────── */
+    .corner {
+      position: absolute; width: 12px; height: 12px;
+      border-color: inherit;
+    }
+    .corner-tl { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid; }
+    .corner-br { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid; }
+
+    /* ── Responsivo ───────────────────────────────────────── */
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      .display-valor { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>😈 A Pior Entrada de Data do Mundo 😈</h1>
+  <p class="subtitulo">Boa sorte. Você vai precisar.</p>
+
+  <div class="desafios">
+
+    <!-- ══ CARD 1 – DIA ══ -->
+    <div class="card card-dia">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="card-titulo">📅 Dia</p>
+      <p class="card-desc">
+        Clique no botão para avançar o dia. <br/>
+        Detalhe: o botão <strong>foge do mouse</strong>.<br/>
+        Cada clique = +1 dia. Divirta-se!
+      </p>
+
+      <div class="display-valor" id="display-dia">01</div>
+      <!-- O botão é posicionado via JS (foge do mouse) -->
+      <p style="font-size:.85rem;opacity:.5;text-align:center">(o botão está em algum lugar da tela…)</p>
+      <p class="status" id="status-dia"></p>
+    </div>
+
+    <!-- ══ CARD 2 – MÊS ══ -->
+    <div class="card card-mes">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="card-titulo">📆 Mês</p>
+      <p class="card-desc">
+        Arraste o slider para escolher o mês. <br/>
+        Mas os números estão <strong>embaralhados</strong> e o
+        nome do mês fica <strong>tremendo e embaralhando</strong> as letras.<br/>
+        Clique "Confirmar" quando achar que acertou!
+      </p>
+
+      <div class="display-valor" id="display-mes" data-mes-real="7">???????</div>
+      <input type="range" id="slider-mes" min="1" max="12" value="1"/>
+      <button class="btn btn-mes" id="btn-confirmar-mes">Confirmar Mês</button>
+      <p class="status" id="status-mes"></p>
+    </div>
+
+    <!-- ══ CARD 3 – ANO ══ -->
+    <div class="card card-ano">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="card-titulo">🗓️ Ano</p>
+      <p class="card-desc">
+        Digite o ano no campo abaixo. <br/>
+        Mas cada tecla numérica digita um <strong>número aleatório</strong>
+        em vez do que você pressionou.<br/>
+        Dica secreta: use as setas ↑ ↓ do teclado (andam de 1 em 1).
+      </p>
+
+      <input class="input-texto" type="number" id="input-ano"
+             placeholder="????" min="1900" max="2025"/>
+      <p class="hint" id="status-ano-hint">Tente digitar qualquer número… 🎲</p>
+      <button class="btn btn-ano" id="btn-confirmar-ano">Confirmar Ano</button>
+      <p class="status" id="status-ano"></p>
+    </div>
+
+  </div><!-- /.desafios -->
+
+  <!-- ══ PAINEL FINAL ══ -->
+  <div class="painel-final">
+    <div id="resumo-final">Preencha os 3 campos acima…</div>
+    <button class="btn" id="btn-salvar">💾 Salvar Data no IndexedDB</button>
+    <p id="msg-salvo"></p>
+  </div>
+
+  <!-- Botão fujão (fora dos cards, posicionado pelo JS) -->
+  <button class="btn btn-dia" id="btn-dia">➕ Próximo Dia</button>
+
+  <!-- IMPORTANTE: db.js ANTES de controller.js -->
+  <script src="db.js"></script>
+  <script src="controller.js"></script>
+
+</body>
+</html>
